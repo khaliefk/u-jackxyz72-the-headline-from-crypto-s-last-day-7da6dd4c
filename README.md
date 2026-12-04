@@ -6,8 +6,8 @@
 
 Entry for the make.fun bounty "The Headline From Crypto's Last Day". The program writes one fixed newspaper headline to `/output/entry.txt`:
 
-> Bitcoin Closes at $0; 'Have Fun Staying Poor' Man Borrows Bus Fare Home
+> Crypto, 17, Dies at $0; 'Have Fun Staying Poor' Man Can't Afford Bus Fare Home
 
-The closing price does the obituary work, and the bus fare lands the punch. It uses only the Python standard library and produces the same bytes on every run.
+The obituary opening buries crypto at $0, and the bus fare shows what the taunt costs him now. It uses only the Python standard library and produces the same bytes on every run.
 
 Run it with `python3 main.py`. The headline lands in `/output/entry.txt`, or in `./output/entry.txt` when `/output` cannot be created.

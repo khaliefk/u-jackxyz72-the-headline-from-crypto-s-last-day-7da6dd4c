@@ -7,7 +7,7 @@ runs, and nothing beyond the standard library is needed.
 
 from pathlib import Path
 
-HEADLINE = "Bitcoin Closes at $0; 'Have Fun Staying Poor' Man Borrows Bus Fare Home"
+HEADLINE = "Crypto, 17, Dies at $0; 'Have Fun Staying Poor' Man Can't Afford Bus Fare Home"
 
 
 def resolve_output_dir() -> Path:
