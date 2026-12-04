@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
 """Write the newspaper headline from crypto's last day to /output/entry.txt.
 
-One line only, fixed text, standard library only. Every run writes the
-same bytes, so two grader runs produce a byte-identical entry.
+One fixed headline, one line, UTF-8. The bytes never change between
+runs, and nothing beyond the standard library is needed.
 """
 
 from pathlib import Path
 
-HEADLINE = (
-    "Bitcoin Closes at $0; 'Have Fun Staying Poor' Man "
-    "Borrows Bus Fare Home"
-)
+HEADLINE = "Bitcoin Closes at $0; 'Have Fun Staying Poor' Man Borrows Bus Fare Home"
 
 
 def resolve_output_dir() -> Path:
-    """Return /output when it can be created, else ./output."""
+    """Return /output if it can be created, otherwise ./output."""
     for candidate in (Path("/output"), Path("output")):
         try:
             candidate.mkdir(parents=True, exist_ok=True)
@@ -25,16 +22,13 @@ def resolve_output_dir() -> Path:
 
 
 def main() -> None:
+    """Write HEADLINE plus a trailing newline to entry.txt."""
     assert 1 <= len(HEADLINE) <= 200, "entry must be 1-200 characters"
     assert HEADLINE.strip(), "entry must not be only whitespace"
     assert "\n" not in HEADLINE and "\r" not in HEADLINE, "entry must be one line"
 
     out_dir = resolve_output_dir()
-    payload = (HEADLINE + "\n").encode("utf-8")
-    (out_dir / "entry.txt").write_bytes(payload)
-
-    print(HEADLINE)
-    print(len(HEADLINE))
+    (out_dir / "entry.txt").write_bytes((HEADLINE + "\n").encode("utf-8"))
 
 
 if __name__ == "__main__":
